@@ -1,12 +1,12 @@
 {
   "skill": 17821,
-  "harness_npm": 17610,
+  "harness_npm": 17969,
   "harness_pypi": 25997,
-  "plugin": 15756,
-  "glasspane_mcp": 14911,
-  "glasspane_harness": 14977,
-  "iterate_total": 77184,
-  "glasspane_total": 29888,
-  "total": 107072,
-  "updatedAt": "2026-12-15T02:57:27+00:00"
+  "plugin": 16101,
+  "glasspane_mcp": 15218,
+  "glasspane_harness": 15352,
+  "iterate_total": 77888,
+  "glasspane_total": 30570,
+  "total": 108458,
+  "updatedAt": "2026-12-15T22:32:40+00:00"
 }
