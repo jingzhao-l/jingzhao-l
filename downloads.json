@@ -1,15 +1,12 @@
 {
   "skill": 17821,
-  "harness_npm": 19101,
-  "harness_pypi": 28423,
-  "plugin": 16926,
-  "glasspane_mcp": 16028,
-  "glasspane_harness": 16143,
-  "iterate_total": 82271,
-  "glasspane_total": 32171,
-  "total": 114442,
-  "updatedAt": "2026-12-27T02:04:36+00:00",
-  "warnings": [
-    "skill: upstream unavailable/invalid, reused previous value 17821"
-  ]
+  "harness_npm": 19436,
+  "harness_pypi": 29137,
+  "plugin": 17233,
+  "glasspane_mcp": 16277,
+  "glasspane_harness": 16284,
+  "iterate_total": 83627,
+  "glasspane_total": 32561,
+  "total": 116188,
+  "updatedAt": "2026-12-27T09:36:20+00:00"
 }
