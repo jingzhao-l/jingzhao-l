@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0d1117,0b2942,0e7490,22d3ee&text=Hi%2C%20I%27m%20Jingzhao&fontSize=54&fontColor=e6edf3&fontAlignY=36&desc=16%20y%2Fo%20%C2%B7%20Shanghai%20%C2%B7%20iterate%20%2B%20GlassPane&descSize=20&descColor=8b949e&descAlignY=56&animation=fadeIn" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0d1117,0b2942,0e7490,22d3ee&text=Hi%2C%20I%27m%20Jingzhao&fontSize=54&fontColor=e6edf3&fontAlignY=36&desc=16%20y%2Fo%20%C2%B7%20Shanghai%20%C2%B7%20iterate%20%C2%B7%20GlassPane%20%C2%B7%20ChatToComputerMCP&descSize=20&descColor=8b949e&descAlignY=56&animation=fadeIn" width="100%" />
 </div>
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&pause=1300&color=22d3ee&center=true&vCenter=true&width=760&lines=16+y%2Fo+from+Shanghai+%F0%9F%8F%99;coding+between+classes;building+agents+that+have+to+prove+it;iterate+for+code+%C2%B7+GlassPane+for+runtime" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&pause=1300&color=22d3ee&center=true&vCenter=true&width=760&lines=16+y%2Fo+from+Shanghai+%F0%9F%8F%99;coding+between+classes;building+agents+that+have+to+prove+it;iterate+for+code+%C2%B7+GlassPane+for+runtime;ChatToComputerMCP+for+local+computer+access" alt="typing" />
 </div>
 
 <div align="center">
@@ -23,6 +23,8 @@
   Author of the **iterate** ecosystem — a toolchain built around the multi-round review-fix loop.
 - 🪟 **[GlassPane](https://github.com/jingzhao-l/GlassPane) 生态作者**：让 macOS 上的 AI 代理真正操作界面并交出可审计证据，引擎 + agent harness 两条线。<br>
   Author of the **GlassPane** ecosystem — giving macOS agents real UI control plus auditable evidence, across an engine and an agent harness.
+- 🔌 **[ChatToComputerMCP](https://github.com/jingzhao-l/ChatToComputerMCP) 作者**：免费开源的本地 MCP 桥，让 ChatGPT 等云端 AI 对话真正用上你的 Mac / Windows 电脑。<br>
+  Author of **ChatToComputerMCP** — a free, open-source local MCP bridge that lets cloud AI chats like ChatGPT work on your Mac or Windows computer.
 
 ## 🧭 我在做什么 · What I'm Building
 
@@ -30,9 +32,10 @@
 |---|---|---|
 | 🛠️ **iterate** | 这段代码真的写对了吗？<br>Is this code actually right? | 多轮审查 → 原子修复 → 再验证，直到 findings 收敛到 0<br>Multi-round review → atomic fixes → re-verify until findings converge to zero |
 | 🪟 **GlassPane** | 这个操作真的生效了吗？<br>Did that operation really take effect? | 让 agent 操作真实 UI，测量变化、判定归因、留下证据<br>Operate the real UI, measure the change, attribute it, and keep the evidence |
+| 🔌 **ChatToComputerMCP** | 云端的 AI 怎么碰得到我自己的电脑？<br>How does a cloud AI reach my own computer? | 在本机起一座 MCP 桥，只在用户批准的目录里读写、跑 Git 与命令，还可选后台操控窗口<br>A local MCP bridge that works only inside user-approved folders — files, Git, commands, and optional background window control |
 
-一个管**代码正确性**，一个管**运行时真实性**；两条线还共用同一套哈希链记录格式，可以互相验证对方的结论。<br>
-One checks **code correctness**, the other **runtime truth**; both share one hash-chain record format and can verify each other's claims.
+一个管**代码正确性**，一个管**运行时真实性**，第三个把**云端对话接到本机**；前两条线还共用同一套哈希链记录格式，可以互相验证对方的结论。<br>
+One checks **code correctness**, the other **runtime truth**, and the third **connects cloud chats to the local machine**; the first two share one hash-chain record format and can verify each other's claims.
 
 ## 🚀 iterate 生态 · The iterate Ecosystem
 
@@ -111,6 +114,39 @@ It also dogfoods iterate: the `@iterate/kernel` vendored inside GlassPane is the
 **两条线已经能互相校验**：从 2026-10-25 起，GlassPane 的证据账本和 iterate 的决策日志使用同一种哈希链格式；引用对方文件里的结论时，先做链上校验再采信。今天读取端在 iterate 一侧（`ih iterate gate` / `ih iterate glasspane-ledger <path>`），一个固定点测试证明这里写的链在那边验得过。<br>
 **The two lines can already check each other**: since 2026-10-25, GlassPane's evidence ledger and iterate's decision log share one hash-chain format, and a claim quoted from the other side's file is chain-verified before it is used. The reader lives on the iterate side today (`ih iterate gate` / `ih iterate glasspane-ledger <path>`), and a fixed-point test proves a chain written here verifies there.
 
+## 🔌 ChatToComputerMCP · 让云端 AI 用上你的电脑
+
+一句话：**ChatGPT 在云端能想能算，但文件和命令都在你电脑上——ChatToComputerMCP 免费开源地把这一截接上**。它是付费电脑访问插件的开源替代选择，不是逐项复刻，也不是 ChatGPT 官方插件。<br>
+One line: **ChatGPT can plan in the cloud, but your files and commands live on your own machine — ChatToComputerMCP closes that gap as a free, open-source bridge**. It is an open-source alternative to paid computer-access plugins, not a feature-for-feature clone and not an official ChatGPT plugin.
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/jingzhao-l/ChatToComputerMCP/main/assets/branding/chat-to-computer-mcp/wordmark.svg" alt="ChatToComputerMCP wordmark" width="640">
+
+</div>
+
+| 能力 · Capability | 是什么 · What it is |
+|---|---|
+| 🖥️ **双平台原生 GUI** | macOS / Windows 各有七个功能区：概览、工作区、连接、任务、活动、安全、设置<br>Native GUI on macOS and Windows with seven areas: Overview, Workspaces, Connection, Tasks, Activity, Security and Settings |
+| 🗂️ **多工作区** | 一个默认工作区 + 最多 12 个用户命名的独立目录；远端工具不能自己扩权<br>One default workspace plus up to 12 user-approved named roots; remote tools cannot grant themselves new folders |
+| ⚡ **并发命令** | 4–16 路可调（默认 8），目录重叠检测 + 定向取消<br>Configurable 4–16 concurrent commands (default 8), with directory-overlap protection and targeted cancellation |
+| 🪟 **可选后台 CUA** | 安装固定版本驱动后，在本机用户明确授权下后台操作指定应用窗口，不自动切前台<br>Optional pinned Cua Driver for background control of user-approved app windows, with no foreground fallback |
+| 🔐 **权限与连接** | OpenAI Secure MCP Tunnel 或 Cloudflare（OAuth 按客户端限定工作区、可在 GUI 撤销）；Shell / Git push 等特权行为单独审批<br>OpenAI Secure MCP Tunnel or Cloudflare with revocable per-client OAuth scopes in the GUI; Shell, Git push and other privileged actions approved separately |
+
+**安装 · Install**（需要 Node.js 24+，在本机编译，不自动启动服务）<br>
+Requires Node.js 24+; compiles locally and does not start services on its own.
+
+```bash
+npx --yes chat-to-computer-mcp@latest install
+npx --yes chat-to-computer-mcp@latest open
+```
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/chat-to-computer-mcp"><img src="https://img.shields.io/npm/v/chat-to-computer-mcp?label=chat-to-computer-mcp&color=CB3837&logo=npm" alt="chat-to-computer-mcp"></a>
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-5969ff" alt="macOS | Windows">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-yellow" alt="Apache-2.0">
+</p>
+
 ## 🛠️ 技术栈 · Tech Stack
 
 <div align="center">
@@ -121,8 +157,8 @@ It also dogfoods iterate: the `@iterate/kernel` vendored inside GlassPane is the
 
 ## 📥 下载量 · Downloads
 
-全渠道累计下载（每小时自动更新 · all-time, auto-updated），数据源见 [`downloads.json`](./downloads.json)。GlassPane 只统计 `glasspane-mcp` 和 `glasspane-harness`：`glasspane-install` 只是引导安装 `glasspane-mcp`，`install.sh` 的 curl 安装也无法计数，两者都不重复计入。<br>
-All-time downloads refreshed hourly; the source data is [`downloads.json`](./downloads.json). GlassPane counts only `glasspane-mcp` and `glasspane-harness`: `glasspane-install` merely bootstraps `glasspane-mcp`, and `install.sh` curl installs cannot be counted — neither is added on top.
+全渠道累计下载（每小时自动更新 · all-time, auto-updated），数据源见 [`downloads.json`](./downloads.json)。GlassPane 只统计 `glasspane-mcp` 和 `glasspane-harness`：`glasspane-install` 只是引导安装 `glasspane-mcp`，`install.sh` 的 curl 安装也无法计数，两者都不重复计入。ChatToComputerMCP 统计 npm 上的 `chat-to-computer-mcp`（安装与更新都经由它）。<br>
+All-time downloads refreshed hourly; the source data is [`downloads.json`](./downloads.json). GlassPane counts only `glasspane-mcp` and `glasspane-harness`: `glasspane-install` merely bootstraps `glasspane-mcp`, and `install.sh` curl installs cannot be counted — neither is added on top. ChatToComputerMCP counts its npm package `chat-to-computer-mcp`, through which both install and update run.
 
 **总计 · All ecosystems**
 
@@ -147,6 +183,13 @@ All-time downloads refreshed hourly; the source data is [`downloads.json`](./dow
 | 🪟 **生态合计 · Ecosystem total** | ![glasspane-total](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjingzhao-l%2Fjingzhao-l%2Fmain%2Fdownloads.json&query=glasspane_total&label=glasspane%20total&color=0891b2) |
 | 🪟 glasspane-mcp（npm） | ![glasspane-mcp](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjingzhao-l%2Fjingzhao-l%2Fmain%2Fdownloads.json&query=glasspane_mcp&label=glasspane%20mcp&color=CB3837) |
 | 🤖 glasspane-harness（npm） | ![glasspane-harness](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjingzhao-l%2Fjingzhao-l%2Fmain%2Fdownloads.json&query=glasspane_harness&label=glasspane%20harness&color=CB3837) |
+
+**ChatToComputerMCP**
+
+| 项目 · Project | 下载 · Downloads |
+|---|---|
+| 🔌 **生态合计 · Ecosystem total** | ![chat-to-computer-total](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjingzhao-l%2Fjingzhao-l%2Fmain%2Fdownloads.json&query=chat_to_computer_total&label=ctc%20total&color=0ea5e9) |
+| 🔌 chat-to-computer-mcp（npm） | ![chat-to-computer-mcp](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjingzhao-l%2Fjingzhao-l%2Fmain%2Fdownloads.json&query=chat_to_computer_mcp&label=ctc%20mcp&color=CB3837) |
 
 ## 📊 统计 · Stats
 

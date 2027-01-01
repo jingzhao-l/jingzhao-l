@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Fetch all-time (cumulative) download counts across both project ecosystems.
+"""Fetch all-time (cumulative) download counts across all project ecosystems.
 
-Aggregates the iterate and GlassPane channel counts into ``downloads.json`` at
-the repository root, which drives the profile README "Downloads" badges via
-shields.io's dynamic/json endpoint. Every value is a cumulative (all-time)
-count:
+Aggregates the iterate, GlassPane and ChatToComputerMCP channel counts into
+``downloads.json`` at the repository root, which drives the profile README
+"Downloads" badges via shields.io's dynamic/json endpoint. Every value is a
+cumulative (all-time) count:
 
 * skill           -- aggregate of ClawHub + SkillHub + npm installer (read from the
                      iterate-skill repository's own ``badges/downloads.json`` "total")
@@ -13,9 +13,11 @@ count:
 * plugin          -- npm ``iterate-plugin`` (all-time)
 * glasspane_mcp   -- npm ``glasspane-mcp`` (all-time)
 * glasspane_harness -- npm ``glasspane-harness`` (all-time)
+* chat_to_computer_mcp -- npm ``chat-to-computer-mcp`` (all-time)
 * iterate_total   -- sum of the four iterate channels
 * glasspane_total -- sum of the two counted GlassPane npm channels
-* total           -- iterate_total + glasspane_total
+* chat_to_computer_total -- the ChatToComputerMCP npm channel
+* total           -- iterate_total + glasspane_total + chat_to_computer_total
 
 ``glasspane-install`` is deliberately not counted: it bootstraps a clone that
 installs ``glasspane-mcp``, so counting both would double-count the same users.
@@ -46,6 +48,7 @@ PYPI_OVERALL_SUM = "pypi_overall_sum"
 
 ITERATE_SOURCES = ("skill", "harness_npm", "harness_pypi", "plugin")
 GLASSPANE_SOURCES = ("glasspane_mcp", "glasspane_harness")
+CHAT_TO_COMPUTER_SOURCES = ("chat_to_computer_mcp",)
 
 # source -> (API url, JSON path to the count, extraction mode)
 # mode "int" reads the int at ``path``; mode PYPI_OVERALL_SUM sums the ``data``
@@ -78,6 +81,11 @@ SOURCES = {
     ),
     "glasspane_harness": (
         "https://api.npmjs.org/downloads/point/2000-01-01:2100-01-01/glasspane-harness",
+        ("downloads",),
+        "int",
+    ),
+    "chat_to_computer_mcp": (
+        "https://api.npmjs.org/downloads/point/2000-01-01:2100-01-01/chat-to-computer-mcp",
         ("downloads",),
         "int",
     ),
@@ -181,10 +189,12 @@ def build_output(resolved: dict[str, int], warnings: list[str]) -> dict[str, obj
     """Build the JSON document consumed by the README badges."""
     iterate_total = sum(resolved[source] for source in ITERATE_SOURCES)
     glasspane_total = sum(resolved[source] for source in GLASSPANE_SOURCES)
+    chat_to_computer_total = sum(resolved[source] for source in CHAT_TO_COMPUTER_SOURCES)
     output: dict[str, object] = dict(resolved)
     output["iterate_total"] = iterate_total
     output["glasspane_total"] = glasspane_total
-    output["total"] = iterate_total + glasspane_total
+    output["chat_to_computer_total"] = chat_to_computer_total
+    output["total"] = iterate_total + glasspane_total + chat_to_computer_total
     output["updatedAt"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     if warnings:
         output["warnings"] = warnings
